@@ -1,0 +1,211 @@
+/* Harmonious Grids - Native Adobe Spectrum Stylesheet */
+
+body {
+    margin: 0;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    background-color: transparent; /* Seamlessly inherits from host panel background */
+    color: var(--uxp-host-text-color, #f3f3f5);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body::-webkit-scrollbar {
+    width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: var(--uxp-host-border-color, rgba(255, 255, 255, 0.08));
+    border-radius: 3px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: var(--uxp-host-label-color, #9e9eab);
+}
+
+.panel-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.panel-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2px;
+}
+
+.panel-title {
+    font-weight: 700;
+    margin: 0 !important;
+}
+
+.panel-subtitle {
+    color: var(--uxp-host-label-color, #9e9eab) !important;
+    margin-top: 2px !important;
+    font-size: 9px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+/* Ensure dropdowns and textfields occupy natural width in layout */
+.input-row sp-textfield, 
+.input-row sp-dropdown, 
+.input-row sp-button {
+    width: 100%;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+/* Premium Layout Preview Canvas Container */
+.canvas-container {
+    background-color: var(--uxp-host-background-color, #0f0f11);
+    border: 1px solid var(--uxp-host-border-color, rgba(255, 255, 255, 0.08));
+    border-radius: 4px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+#preview-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+.status-badge-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+/* High-Density 2x2 Metric Dashboard */
+.math-report {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.math-report > div {
+    background-color: rgba(255, 255, 255, 0.015);
+    border: 1px solid var(--uxp-host-border-color, rgba(255, 255, 255, 0.06));
+    border-radius: 4px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: all 0.2s ease;
+}
+
+.math-report > div:hover {
+    border-color: var(--uxp-host-border-hover-color, rgba(255, 255, 255, 0.15));
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+.math-report > div.col-span-2 {
+    grid-column: span 2;
+}
+
+.math-report .metric-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    color: var(--uxp-host-label-color, #9e9eab);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.math-report .metric-detail {
+    font-size: 8.5px;
+    color: var(--uxp-host-label-color, #626270);
+    margin-top: 1px;
+}
+
+.math-report .value-highlight {
+    font-family: monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--uxp-host-link-color, #0263e0);
+    margin-top: 3px;
+    letter-spacing: -0.2px;
+}
+
+/* Action Footer layout */
+.action-footer {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.action-footer sp-button {
+    flex: 1;
+}
+
+/* Non-blocking feedback notification banner */
+.status-banner {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--uxp-host-background-color, #1a1a20);
+    color: var(--uxp-host-text-color, #f3f3f5);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--uxp-host-border-color, #444);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1000;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    font-weight: 600;
+    font-size: 10.5px;
+}
+
+.status-banner.hidden {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+}
+
+.status-banner.success {
+    border-color: var(--uxp-host-link-color, #24a148);
+}
+
+.status-banner.error {
+    border-color: #da1e28;
+}

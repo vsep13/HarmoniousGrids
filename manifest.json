@@ -1,0 +1,36 @@
+{
+  "id": "com.harmonious.grids",
+  "name": "Harmonious Grids",
+  "version": "1.0.0",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": [
+    {
+      "app": "ID",
+      "minVersion": "18.0"
+    }
+  ],
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "harmoniousGridsPanel",
+      "label": {
+        "default": "Harmonious Grids"
+      },
+      "minimumSize": {
+        "width": 300,
+        "height": 550
+      },
+      "preferredSize": {
+        "width": 360,
+        "height": 750
+      }
+    }
+  ],
+  "requiredPermissions": {
+    "localFileSystem": "plugin",
+    "network": {
+      "domains": []
+    }
+  }
+}

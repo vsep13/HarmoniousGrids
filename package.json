@@ -1,0 +1,9 @@
+{
+  "name": "com-harmonious-grids",
+  "version": "1.0.0",
+  "description": "Harmonious Grids master-clocked layout grid generator UXP extension for Adobe InDesign",
+  "main": "index.html",
+  "author": "Grid Coder",
+  "license": "MIT",
+  "dependencies": {}
+}

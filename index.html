@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harmonious Grids</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="uxp-panel">
+    <sp-theme theme="spectrum" scale="medium">
+        <div class="panel-container">
+            <header class="panel-header">
+                <sp-heading size="M" class="panel-title">Harmonious Grids</sp-heading>
+                <sp-body size="XS" class="panel-subtitle">Master-clocked layout grid generator</sp-body>
+            </header>
+
+            <sp-divider size="S"></sp-divider>
+
+            <main class="panel-container">
+                <!-- Live Layout Preview Canvas -->
+                <div class="panel-section">
+                    <sp-heading size="S">Live Layout Preview</sp-heading>
+                    <div class="canvas-container">
+                        <canvas id="preview-canvas" width="320" height="220"></canvas>
+                    </div>
+                    <div class="status-badge-container">
+                        <sp-status-light variant="positive" id="discrepancy-status">Perfect Baseline Lock ✓</sp-status-light>
+                    </div>
+                </div>
+
+                <sp-divider size="S"></sp-divider>
+
+                <!-- Presets Selection & Actions -->
+                <div class="panel-section">
+                    <sp-heading size="S">Grid Presets</sp-heading>
+                    <div class="input-row">
+                        <sp-dropdown id="preset-select" placeholder="Select a preset..." class="flex-1">
+                            <sp-menu id="preset-menu">
+                                <!-- populated dynamically -->
+                            </sp-menu>
+                        </sp-dropdown>
+                        <sp-action-button id="btn-delete-preset" title="Delete selected preset" quiet>
+                            ✕
+                        </sp-action-button>
+                    </div>
+                    <div class="input-row">
+                        <sp-textfield id="preset-name-input" placeholder="New preset name..." class="flex-1" quiet></sp-textfield>
+                        <sp-button id="btn-save-preset" variant="secondary" quiet>Save</sp-button>
+                    </div>
+                </div>
+
+                <sp-divider size="S"></sp-divider>
+
+                <!-- Step 1: Vertical Rhythm -->
+                <div class="panel-section">
+                    <sp-heading size="S">1. Page & Vertical Rhythm</sp-heading>
+                    
+                    <div class="input-row">
+                        <div class="input-group">
+                            <sp-field-label for="input-page-width">Width (pt)</sp-field-label>
+                            <sp-textfield type="number" id="input-page-width" value="612" min="10" step="0.5" quiet></sp-textfield>
+                        </div>
+                        <div class="input-group">
+                            <sp-field-label for="input-page-height">Height (pt)</sp-field-label>
+                            <sp-textfield type="number" id="input-page-height" value="792" min="10" step="0.5" quiet></sp-textfield>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <sp-field-label for="input-baseline" title="Usually body text leading">Baseline Grid (pt)</sp-field-label>
+                            <sp-textfield type="number" id="input-baseline" value="12" min="1" step="0.1" quiet></sp-textfield>
+                        </div>
+                        <div class="input-group">
+                            <sp-field-label for="quick-doc-preset">Quick Presets</sp-field-label>
+                            <sp-dropdown id="quick-doc-preset" placeholder="-- Apply Page Size --">
+                                <sp-menu>
+                                    <sp-menu-item value="letter">Letter (8.5 × 11 in)</sp-menu-item>
+                                    <sp-menu-item value="a4">A4 (210 × 297 mm)</sp-menu-item>
+                                    <sp-menu-item value="a5">A5 (148 × 210 mm)</sp-menu-item>
+                                    <sp-menu-item value="magazine">Magazine (220 × 280 mm)</sp-menu-item>
+                                    <sp-menu-item value="screen_1920">Screen (1920 × 1080 px)</sp-menu-item>
+                                </sp-menu>
+                            </sp-dropdown>
+                        </div>
+                    </div>
+                </div>
+
+                <sp-divider size="S"></sp-divider>
+
+                <!-- Step 2: Target Margins -->
+                <div class="panel-section">
+                    <sp-heading size="S">2. Target Margins & Fitting</sp-heading>
+                    
+                    <div class="input-row">
+                        <div class="input-group">
+                            <sp-field-label for="input-margin-top">Top (pt)</sp-field-label>
+                            <sp-textfield type="number" id="input-margin-top" value="54" min="0" step="1" quiet></sp-textfield>
+                        </div>
+                        <div class="input-group">
+                            <sp-field-label for="input-margin-bottom">Bottom (pt)</sp-field-label>
+                            <sp-textfield type="number" id="input-margin-bottom" value="54" min="0" step="1" quiet></sp-textfield>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <sp-field-label for="input-margin-left">Left (pt)</sp-field-label>
+                            <sp-textfield type="number" id="input-margin-left" value="54" min="0" step="1" quiet></sp-textfield>
+                        </div>
+                        <div class="input-group">
+                            <sp-field-label for="input-margin-right">Right (pt)</sp-field-label>
+                            <sp-textfield type="number" id="input-margin-right" value="54" min="0" step="1" quiet></sp-textfield>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <sp-field-label for="select-adjustment-type">Margin Adjustment Fitting Rule</sp-field-label>
+                        <sp-dropdown id="select-adjustment-type" class="w-100">
+                            <sp-menu>
+                                <sp-menu-item value="bottom" selected>Adjust bottom margin (Keep top exact)</sp-menu-item>
+                                <sp-menu-item value="split">Split adjustment between top & bottom</sp-menu-item>
+                            </sp-menu>
+                        </sp-dropdown>
+                    </div>
+
+                    <div class="input-group">
+                        <sp-field-label for="select-target-page">Apply Grid To</sp-field-label>
+                        <sp-dropdown id="select-target-page" class="w-100">
+                            <sp-menu>
+                                <sp-menu-item value="active-page" selected>Active Page</sp-menu-item>
+                                <sp-menu-item value="active-master">Active Parent Spread (Master)</sp-menu-item>
+                                <sp-menu-item value="all-masters">All Parent Spreads (Master Spreads)</sp-menu-item>
+                            </sp-menu>
+                        </sp-dropdown>
+                    </div>
+                </div>
+
+                <sp-divider size="S"></sp-divider>
+
+                <!-- Step 3: Column Grid -->
+                <div class="panel-section">
+                    <sp-heading size="S">3. Column Grid</sp-heading>
+                    
+                    <div class="input-row">
+                        <div class="input-group">
+                            <sp-field-label for="input-column-count">Columns</sp-field-label>
+                            <sp-textfield type="number" id="input-column-count" value="3" min="1" step="1" quiet></sp-textfield>
+                        </div>
+                        <div class="input-group">
+                            <sp-field-label for="input-column-gutter">Col Gutter (pt)</sp-field-label>
+                            <sp-textfield type="number" id="input-column-gutter" value="18" min="0" step="1" quiet></sp-textfield>
+                        </div>
+                    </div>
+                </div>
+
+                <sp-divider size="S"></sp-divider>
+
+                <!-- Step 4: Modular Row Grid -->
+                <div class="panel-section">
+                    <sp-heading size="S">4. Row Grid & Output Metrics</sp-heading>
+                    
+                    <div class="input-row">
+                        <div class="input-group">
+                            <sp-field-label for="input-row-count">Modular Rows</sp-field-label>
+                            <sp-textfield type="number" id="input-row-count" value="5" min="1" step="1" quiet></sp-textfield>
+                        </div>
+                        <div class="input-group">
+                            <sp-field-label for="input-row-gutter-mult" title="Expressed as multiple of baseline grid">Row Gutter (Baseline mult.)</sp-field-label>
+                            <sp-dropdown id="input-row-gutter-mult" class="w-100">
+                                <sp-menu>
+                                    <sp-menu-item value="0">0 × Baseline (No gutter)</sp-menu-item>
+                                    <sp-menu-item value="1" selected>1 × Baseline</sp-menu-item>
+                                    <sp-menu-item value="2">2 × Baseline</sp-menu-item>
+                                    <sp-menu-item value="3">3 × Baseline</sp-menu-item>
+                                </sp-menu>
+                            </sp-dropdown>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Solver Calculations Details -->
+                    <div class="math-report" id="math-report-summary">
+                        <div>
+                            <span class="metric-label">Active Height</span>
+                            <span id="report-active-height" class="value-highlight">708 pt</span>
+                            <span class="metric-detail">(<span id="report-baseline-steps">59</span> steps)</span>
+                        </div>
+                        <div>
+                            <span class="metric-label">Row Height</span>
+                            <span id="report-row-height" class="value-highlight">132 pt</span>
+                            <span class="metric-detail">(<span id="report-row-mult">11</span> × B)</span>
+                        </div>
+                        <div>
+                            <span class="metric-label">Row Gutter</span>
+                            <span id="report-row-gutter" class="value-highlight">12 pt</span>
+                        </div>
+                        <div>
+                            <span class="metric-label">Column Width</span>
+                            <span id="report-col-width" class="value-highlight">156 pt</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span class="metric-label">Calculated Margins</span>
+                            <span class="value-highlight">Top: <span id="report-margin-top">54</span> pt, Bottom: <span id="report-margin-bottom">30</span> pt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <sp-divider size="S"></sp-divider>
+
+                <!-- Actions Section -->
+                <div class="panel-section">
+                    <sp-button id="btn-sync-doc" variant="secondary" quiet class="w-100">Capture Active Document Geometry</sp-button>
+                    <div class="action-footer">
+                        <sp-button id="btn-generate" variant="accent">Generate Grid</sp-button>
+                        <sp-button id="btn-clear-guides" variant="secondary">Clear Guides</sp-button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Non-blocking feedback notification -->
+            <div id="status-banner" class="status-banner hidden">
+                <span id="status-icon">✓</span>
+                <span id="status-text">Grid created successfully!</span>
+            </div>
+        </div>
+    </sp-theme>
+
+    <script src="index.js"></script>
+</body>
+</html>
